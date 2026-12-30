@@ -11,12 +11,15 @@ set -eu
 case "${0##*/}" in
   base64) cat ;;
   security)
-    if [[ $1 == find-identity ]]; then
+    if [[ $1 == list-keychains && $4 == -s ]]; then
+      echo "$5" > "$RUNNER_TEMP/commands/chain"
+    elif [[ $1 == find-identity ]]; then
       printf '1) %040d "Developer ID Application: Example"\n' 1
     fi ;;
   codesign)
     [[ "$*" == *fi.kuzar.cli.floc* ]]
     if [[ $1 == --keychain ]]; then
+      test "$2" = "$(cat "$RUNNER_TEMP/commands/chain")"
       [[ "$*" == *"--options runtime --timestamp"* ]]
     fi
     echo "$1" >> "$RUNNER_TEMP/commands/sign" ;;
