@@ -1,0 +1,101 @@
+{
+  "cloc_version": "2.08",
+  "rust_sha256": "2bc014a523d24df1ef2a29f2aa5de46b852a1c76e8f664e15a277da391e7b40a",
+  "paths": "65b8ee1c05da4769ec2a6004313b5b278e5feb96234055335cb1a5eca006c985",
+  "git_rust": {
+    "wall_s": 2.575,
+    "cpu_s": 3.256,
+    "rss_mib": 92.03,
+    "files": 10571,
+    "code": 4413466,
+    "comment": 550304,
+    "blank": 762816
+  },
+  "manifest_sha256": "58eece5d1a685aab336aad470cf285351a1152609341861a7aa6282d997334e7",
+  "pairs": [
+    {
+      "rust": {
+        "wall_s": 0.942,
+        "cpu_s": 3.352,
+        "rss_mib": 5.06,
+        "files": 10488,
+        "code": 4413466,
+        "comment": 550304,
+        "blank": 762816
+      },
+      "cloc": {
+        "wall_s": 4.626,
+        "cpu_s": 10.786,
+        "rss_mib": 287.69,
+        "files": 10488,
+        "code": 4409972,
+        "comment": 553877,
+        "blank": 762737,
+        "missing": 0,
+        "extra": 0,
+        "different": 863,
+        "different_physical": 0,
+        "differences_by_language": {
+          "Python": 800,
+          "C": 63
+        }
+      }
+    },
+    {
+      "cloc": {
+        "wall_s": 4.663,
+        "cpu_s": 10.776,
+        "rss_mib": 288.91,
+        "files": 10488,
+        "code": 4409972,
+        "comment": 553877,
+        "blank": 762737,
+        "missing": 0,
+        "extra": 0,
+        "different": 863,
+        "different_physical": 0,
+        "differences_by_language": {
+          "Python": 800,
+          "C": 63
+        }
+      },
+      "rust": {
+        "wall_s": 0.938,
+        "cpu_s": 3.3,
+        "rss_mib": 5.17,
+        "files": 10488,
+        "code": 4413466,
+        "comment": 550304,
+        "blank": 762816
+      }
+    },
+    {
+      "rust": {
+        "wall_s": 0.923,
+        "cpu_s": 3.27,
+        "rss_mib": 5.97,
+        "files": 10488,
+        "code": 4413466,
+        "comment": 550304,
+        "blank": 762816
+      },
+      "cloc": {
+        "wall_s": 4.658,
+        "cpu_s": 10.79,
+        "rss_mib": 291.81,
+        "files": 10488,
+        "code": 4409972,
+        "comment": 553877,
+        "blank": 762737,
+        "missing": 0,
+        "extra": 0,
+        "different": 863,
+        "different_physical": 0,
+        "differences_by_language": {
+          "Python": 800,
+          "C": 63
+        }
+      }
+    }
+  ]
+}

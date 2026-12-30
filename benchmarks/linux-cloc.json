@@ -1,0 +1,60 @@
+{
+  "cloc_version": "2.08",
+  "rust_sha256": "2bc014a523d24df1ef2a29f2aa5de46b852a1c76e8f664e15a277da391e7b40a",
+  "paths": "80bca0f18a2de758142a5f2d742ebffc74703d5dd29bb46b781914cfbd556d6c",
+  "git_rust": {
+    "wall_s": 5.302,
+    "cpu_s": 8.183,
+    "rss_mib": 33.23,
+    "files": 39160,
+    "code": 20652126,
+    "comment": 3120335,
+    "blank": 3985670
+  },
+  "manifest_sha256": "1ac6f3c25f3e2b1a3fff06e3cd3de6a96627b856f06af13b3ef5bc278bb4d5dd",
+  "manifest_rust": {
+    "wall_s": 1.906,
+    "cpu_s": 7.118,
+    "rss_mib": 14.97,
+    "files": 39160,
+    "code": 20652126,
+    "comment": 3120335,
+    "blank": 3985670
+  },
+  "manifest_cloc_1": {
+    "wall_s": 37.666,
+    "cpu_s": 37.643,
+    "rss_mib": 139.02,
+    "files": 39152,
+    "code": 20638566,
+    "comment": 3134182,
+    "blank": 3985383,
+    "missing": 8,
+    "extra": 0,
+    "different": 651,
+    "different_physical": 0
+  },
+  "manifest_cloc_4": {
+    "wall_s": 14.921,
+    "cpu_s": 39.789,
+    "rss_mib": 110.59,
+    "files": 39152,
+    "code": 20638566,
+    "comment": 3134182,
+    "blank": 3985383,
+    "missing": 8,
+    "extra": 0,
+    "different": 651,
+    "different_physical": 0
+  },
+  "git_cloc": {
+    "wall_s": 81.695,
+    "cpu_s": 70.515,
+    "rss_mib": 438.58,
+    "files": 84776,
+    "code": 31817633,
+    "comment": 5069031,
+    "blank": 5250217
+  },
+  "git_cloc_languages": 48
+}

@@ -1,0 +1,362 @@
+{
+  "candidates": 98139,
+  "skipped": {
+    "binary": 1,
+    "encoding": 0,
+    "error": 0,
+    "language": 5602,
+    "nonregular": 103
+  },
+  "languages": {
+    "Assembly": {
+      "files": 1345,
+      "bytes": 9572116,
+      "code": 234260,
+      "comment": 92485,
+      "blank": 47382
+    },
+    "Bourne Again Shell": {
+      "files": 16,
+      "bytes": 73553,
+      "code": 2179,
+      "comment": 355,
+      "blank": 599
+    },
+    "Bourne Shell": {
+      "files": 1325,
+      "bytes": 6652523,
+      "code": 170337,
+      "comment": 32317,
+      "blank": 43019
+    },
+    "C": {
+      "files": 38072,
+      "bytes": 760125144,
+      "code": 20397085,
+      "comment": 3048129,
+      "blank": 3942225
+    },
+    "C++": {
+      "files": 11,
+      "bytes": 76021,
+      "code": 2453,
+      "comment": 188,
+      "blank": 434
+    },
+    "C/C++ Header": {
+      "files": 27350,
+      "bytes": 743677523,
+      "code": 8815409,
+      "comment": 1679845,
+      "blank": 811945
+    },
+    "CMake": {
+      "files": 2,
+      "bytes": 495,
+      "code": 7,
+      "comment": 10,
+      "blank": 2
+    },
+    "CSS": {
+      "files": 4,
+      "bytes": 10122,
+      "code": 244,
+      "comment": 100,
+      "blank": 72
+    },
+    "CSV": {
+      "files": 11,
+      "bytes": 113544,
+      "code": 1414,
+      "comment": 0,
+      "blank": 126
+    },
+    "Clojure": {
+      "files": 39,
+      "bytes": 3172,
+      "code": 113,
+      "comment": 0,
+      "blank": 1
+    },
+    "Cucumber": {
+      "files": 1,
+      "bytes": 10903,
+      "code": 197,
+      "comment": 97,
+      "blank": 40
+    },
+    "Device Tree": {
+      "files": 7300,
+      "bytes": 53864801,
+      "code": 1908247,
+      "comment": 101593,
+      "blank": 319164
+    },
+    "Glade": {
+      "files": 1,
+      "bytes": 19525,
+      "code": 486,
+      "comment": 0,
+      "blank": 50
+    },
+    "HTML": {
+      "files": 2,
+      "bytes": 1034,
+      "code": 25,
+      "comment": 5,
+      "blank": 4
+    },
+    "INI": {
+      "files": 3,
+      "bytes": 1035,
+      "code": 34,
+      "comment": 0,
+      "blank": 6
+    },
+    "JSON": {
+      "files": 1057,
+      "bytes": 28467245,
+      "code": 617096,
+      "comment": 0,
+      "blank": 2
+    },
+    "Jinja Template": {
+      "files": 161,
+      "bytes": 36976,
+      "code": 1113,
+      "comment": 161,
+      "blank": 83
+    },
+    "Linker Script": {
+      "files": 5,
+      "bytes": 2732,
+      "code": 126,
+      "comment": 11,
+      "blank": 25
+    },
+    "Logos": {
+      "files": 11,
+      "bytes": 33512,
+      "code": 1112,
+      "comment": 0,
+      "blank": 174
+    },
+    "MATLAB": {
+      "files": 1,
+      "bytes": 2482,
+      "code": 35,
+      "comment": 37,
+      "blank": 17
+    },
+    "Markdown": {
+      "files": 9,
+      "bytes": 27525,
+      "code": 536,
+      "comment": 3,
+      "blank": 169
+    },
+    "NAnt script": {
+      "files": 2,
+      "bytes": 28182,
+      "code": 644,
+      "comment": 0,
+      "blank": 173
+    },
+    "PHP/Pascal/Fortran/Pawn/BitBake": {
+      "files": 3,
+      "bytes": 188,
+      "code": 4,
+      "comment": 6,
+      "blank": 3
+    },
+    "PO File": {
+      "files": 7,
+      "bytes": 198285,
+      "code": 3346,
+      "comment": 2259,
+      "blank": 1106
+    },
+    "Perl": {
+      "files": 59,
+      "bytes": 1176913,
+      "code": 34082,
+      "comment": 4532,
+      "blank": 6560
+    },
+    "Python": {
+      "files": 486,
+      "bytes": 5503369,
+      "code": 116230,
+      "comment": 8755,
+      "blank": 24076
+    },
+    "Ruby": {
+      "files": 1,
+      "bytes": 816,
+      "code": 25,
+      "comment": 0,
+      "blank": 4
+    },
+    "Rust": {
+      "files": 603,
+      "bytes": 7735527,
+      "code": 139409,
+      "comment": 63458,
+      "blank": 19506
+    },
+    "SVG": {
+      "files": 87,
+      "bytes": 3689063,
+      "code": 56094,
+      "comment": 1311,
+      "blank": 98
+    },
+    "Snakemake": {
+      "files": 5,
+      "bytes": 6391,
+      "code": 143,
+      "comment": 14,
+      "blank": 16
+    },
+    "TNSDL": {
+      "files": 2,
+      "bytes": 5617,
+      "code": 140,
+      "comment": 0,
+      "blank": 33
+    },
+    "TOML": {
+      "files": 5,
+      "bytes": 1855,
+      "code": 40,
+      "comment": 14,
+      "blank": 11
+    },
+    "TeX": {
+      "files": 1,
+      "bytes": 9598,
+      "code": 155,
+      "comment": 73,
+      "blank": 6
+    },
+    "Text": {
+      "files": 877,
+      "bytes": 3685148,
+      "code": 84820,
+      "comment": 0,
+      "blank": 18547
+    },
+    "Umka": {
+      "files": 2,
+      "bytes": 2053,
+      "code": 54,
+      "comment": 0,
+      "blank": 20
+    },
+    "Unknown/BitBake": {
+      "files": 25,
+      "bytes": 100676,
+      "code": 706,
+      "comment": 1988,
+      "blank": 321
+    },
+    "Velocity Template Language": {
+      "files": 1,
+      "bytes": 332,
+      "code": 15,
+      "comment": 0,
+      "blank": 0
+    },
+    "Windows Module Definition": {
+      "files": 2,
+      "bytes": 6514,
+      "code": 137,
+      "comment": 0,
+      "blank": 20
+    },
+    "XML": {
+      "files": 32,
+      "bytes": 1299311,
+      "code": 23132,
+      "comment": 1723,
+      "blank": 1519
+    },
+    "XSD": {
+      "files": 1,
+      "bytes": 12463,
+      "code": 349,
+      "comment": 9,
+      "blank": 46
+    },
+    "XSLT": {
+      "files": 10,
+      "bytes": 6984,
+      "code": 122,
+      "comment": 52,
+      "blank": 26
+    },
+    "YAML": {
+      "files": 6057,
+      "bytes": 18164612,
+      "code": 561108,
+      "comment": 27838,
+      "blank": 113444
+    },
+    "awk": {
+      "files": 20,
+      "bytes": 85211,
+      "code": 2326,
+      "comment": 576,
+      "blank": 454
+    },
+    "lex": {
+      "files": 9,
+      "bytes": 64812,
+      "code": 2063,
+      "comment": 334,
+      "blank": 349
+    },
+    "m4": {
+      "files": 1,
+      "bytes": 3329,
+      "code": 91,
+      "comment": 5,
+      "blank": 15
+    },
+    "make": {
+      "files": 3272,
+      "bytes": 3085516,
+      "code": 63187,
+      "comment": 13715,
+      "blank": 13649
+    },
+    "reStructuredText": {
+      "files": 4126,
+      "bytes": 32856344,
+      "code": 632688,
+      "comment": 16787,
+      "blank": 205597
+    },
+    "sed": {
+      "files": 1,
+      "bytes": 379,
+      "code": 5,
+      "comment": 5,
+      "blank": 2
+    },
+    "vim script": {
+      "files": 1,
+      "bytes": 1355,
+      "code": 27,
+      "comment": 12,
+      "blank": 3
+    },
+    "yacc": {
+      "files": 9,
+      "bytes": 111756,
+      "code": 4288,
+      "comment": 423,
+      "blank": 640
+    }
+  }
+}

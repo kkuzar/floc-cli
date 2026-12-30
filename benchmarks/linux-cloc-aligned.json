@@ -1,0 +1,104 @@
+{
+  "cloc_version": "2.08",
+  "rust_sha256": "2bc014a523d24df1ef2a29f2aa5de46b852a1c76e8f664e15a277da391e7b40a",
+  "paths": "80bca0f18a2de758142a5f2d742ebffc74703d5dd29bb46b781914cfbd556d6c",
+  "git_rust": {
+    "wall_s": 3.158,
+    "cpu_s": 7.312,
+    "rss_mib": 33.27,
+    "files": 39160,
+    "code": 20652126,
+    "comment": 3120335,
+    "blank": 3985670
+  },
+  "manifest_sha256": "9f2df0d5e8e305ab4d8c2e79c48201b6ff06db8c0ffc86732da51dce041775b1",
+  "pairs": [
+    {
+      "rust": {
+        "wall_s": 2.048,
+        "cpu_s": 7.316,
+        "rss_mib": 14.12,
+        "files": 39152,
+        "code": 20652126,
+        "comment": 3120335,
+        "blank": 3985670
+      },
+      "cloc": {
+        "wall_s": 14.989,
+        "cpu_s": 40.144,
+        "rss_mib": 111.05,
+        "files": 39152,
+        "code": 20651884,
+        "comment": 3120864,
+        "blank": 3985383,
+        "missing": 0,
+        "extra": 0,
+        "different": 504,
+        "different_physical": 0,
+        "differences_by_language": {
+          "Python": 295,
+          "C": 207,
+          "Rust": 2
+        }
+      }
+    },
+    {
+      "cloc": {
+        "wall_s": 14.986,
+        "cpu_s": 39.954,
+        "rss_mib": 112.16,
+        "files": 39152,
+        "code": 20651884,
+        "comment": 3120864,
+        "blank": 3985383,
+        "missing": 0,
+        "extra": 0,
+        "different": 504,
+        "different_physical": 0,
+        "differences_by_language": {
+          "Python": 295,
+          "C": 207,
+          "Rust": 2
+        }
+      },
+      "rust": {
+        "wall_s": 1.946,
+        "cpu_s": 7.269,
+        "rss_mib": 12.14,
+        "files": 39152,
+        "code": 20652126,
+        "comment": 3120335,
+        "blank": 3985670
+      }
+    },
+    {
+      "rust": {
+        "wall_s": 1.912,
+        "cpu_s": 7.129,
+        "rss_mib": 13.56,
+        "files": 39152,
+        "code": 20652126,
+        "comment": 3120335,
+        "blank": 3985670
+      },
+      "cloc": {
+        "wall_s": 14.901,
+        "cpu_s": 40.13,
+        "rss_mib": 110.67,
+        "files": 39152,
+        "code": 20651884,
+        "comment": 3120864,
+        "blank": 3985383,
+        "missing": 0,
+        "extra": 0,
+        "different": 504,
+        "different_physical": 0,
+        "differences_by_language": {
+          "Python": 295,
+          "C": 207,
+          "Rust": 2
+        }
+      }
+    }
+  ]
+}

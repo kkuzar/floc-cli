@@ -1,0 +1,9 @@
+mode,workers,binary,wall_ms,cpu_ms,rss_mib
+git,1,bin/floc-go,2123.272,2152.403,91.984
+git,1,bin/floc-rust,2093.724,2199.893,92.031
+git,2,bin/floc-rust,1240.203,2487.672,92.047
+git,2,bin/floc-go,1242.359,2435.569,92.047
+git,8,bin/floc-go,825.675,5986.412,92.031
+git,8,bin/floc-rust,811.497,5943.232,91.984
+manifest,4,bin/floc-go,3107.467,5399.19,10.609
+manifest,4,bin/floc-rust,962.847,3415.853,4.188

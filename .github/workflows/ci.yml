@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: stable
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: cargo fmt --manifest-path rust/Cargo.toml --check
+      - run: cargo clippy --manifest-path rust/Cargo.toml --locked --all-targets -- -D warnings
+      - name: Check release scripts
+        if: runner.os == 'Linux'
+        run: shellcheck scripts/*.sh tests/*.sh
+      - run: make test
+      - name: Check the counter under CPU and memory limits
+        if: runner.os == 'Linux'
+        run: |
+          docker compose build scan
+          docker compose run --rm -T scan sh -ec '
+            test "$(cat /sys/fs/cgroup/memory.max)" = 536870912
+            read quota period < /sys/fs/cgroup/cpu.max
+            test "$quota" = "$((4 * period))"
+            floc-rust scan --json .
+          '

@@ -1,0 +1,390 @@
+{
+  "candidates": 228131,
+  "skipped": {
+    "binary": 51,
+    "encoding": 77,
+    "error": 0,
+    "language": 3895,
+    "nonregular": 0
+  },
+  "languages": {
+    "ASP.NET": {
+      "files": 6,
+      "bytes": 45182,
+      "code": 893,
+      "comment": 179,
+      "blank": 259
+    },
+    "AXAML": {
+      "files": 124,
+      "bytes": 498835,
+      "code": 6827,
+      "comment": 1888,
+      "blank": 1478
+    },
+    "Ant": {
+      "files": 4,
+      "bytes": 53231,
+      "code": 840,
+      "comment": 172,
+      "blank": 45
+    },
+    "BitBake": {
+      "files": 1,
+      "bytes": 3901,
+      "code": 79,
+      "comment": 8,
+      "blank": 7
+    },
+    "Bourne Shell": {
+      "files": 700,
+      "bytes": 5309294,
+      "code": 123816,
+      "comment": 29581,
+      "blank": 21079
+    },
+    "C": {
+      "files": 5206,
+      "bytes": 175931797,
+      "code": 2723159,
+      "comment": 389189,
+      "blank": 437718
+    },
+    "C#": {
+      "files": 7923,
+      "bytes": 55775862,
+      "code": 1069085,
+      "comment": 293833,
+      "blank": 189664
+    },
+    "C# Designer": {
+      "files": 3,
+      "bytes": 3720,
+      "code": 70,
+      "comment": 39,
+      "blank": 16
+    },
+    "C++": {
+      "files": 53676,
+      "bytes": 860956201,
+      "code": 18498110,
+      "comment": 1929952,
+      "blank": 3320178
+    },
+    "C/C++ Header": {
+      "files": 108195,
+      "bytes": 943223346,
+      "code": 14450096,
+      "comment": 5491642,
+      "blank": 3357245
+    },
+    "CMake": {
+      "files": 5028,
+      "bytes": 18423429,
+      "code": 346122,
+      "comment": 67127,
+      "blank": 78228
+    },
+    "CSS": {
+      "files": 78,
+      "bytes": 1156519,
+      "code": 26597,
+      "comment": 2764,
+      "blank": 4615
+    },
+    "CSV": {
+      "files": 1,
+      "bytes": 912,
+      "code": 7,
+      "comment": 0,
+      "blank": 0
+    },
+    "DOS Batch": {
+      "files": 455,
+      "bytes": 944854,
+      "code": 14567,
+      "comment": 2551,
+      "blank": 4678
+    },
+    "Dart": {
+      "files": 254,
+      "bytes": 1663440,
+      "code": 33294,
+      "comment": 6249,
+      "blank": 7921
+    },
+    "Dockerfile": {
+      "files": 199,
+      "bytes": 705807,
+      "code": 8175,
+      "comment": 4019,
+      "blank": 3205
+    },
+    "Expect": {
+      "files": 8,
+      "bytes": 18182,
+      "code": 871,
+      "comment": 29,
+      "blank": 36
+    },
+    "GLSL": {
+      "files": 439,
+      "bytes": 677898,
+      "code": 16365,
+      "comment": 1975,
+      "blank": 3186
+    },
+    "HLSL": {
+      "files": 318,
+      "bytes": 1024847,
+      "code": 18431,
+      "comment": 6360,
+      "blank": 3977
+    },
+    "HTML": {
+      "files": 722,
+      "bytes": 27496107,
+      "code": 477519,
+      "comment": 3470,
+      "blank": 156824
+    },
+    "INI": {
+      "files": 762,
+      "bytes": 3278496,
+      "code": 37326,
+      "comment": 4121,
+      "blank": 8019
+    },
+    "ISPC": {
+      "files": 12878,
+      "bytes": 13603513,
+      "code": 300449,
+      "comment": 48105,
+      "blank": 61921
+    },
+    "JSON": {
+      "files": 933,
+      "bytes": 14185345,
+      "code": 348281,
+      "comment": 0,
+      "blank": 765
+    },
+    "Java": {
+      "files": 183,
+      "bytes": 1636967,
+      "code": 37986,
+      "comment": 5887,
+      "blank": 6209
+    },
+    "JavaScript": {
+      "files": 512,
+      "bytes": 7322346,
+      "code": 42614,
+      "comment": 7730,
+      "blank": 4348
+    },
+    "Kotlin": {
+      "files": 29,
+      "bytes": 153351,
+      "code": 3043,
+      "comment": 760,
+      "blank": 522
+    },
+    "MATLAB": {
+      "files": 23,
+      "bytes": 501825,
+      "code": 11969,
+      "comment": 0,
+      "blank": 2263
+    },
+    "MSBuild script": {
+      "files": 335,
+      "bytes": 3871712,
+      "code": 125009,
+      "comment": 445,
+      "blank": 629
+    },
+    "Markdown": {
+      "files": 1240,
+      "bytes": 9300916,
+      "code": 139605,
+      "comment": 442,
+      "blank": 46827
+    },
+    "Mathematica": {
+      "files": 30,
+      "bytes": 368094,
+      "code": 6500,
+      "comment": 1792,
+      "blank": 5099
+    },
+    "Objective-C": {
+      "files": 129,
+      "bytes": 1455768,
+      "code": 25169,
+      "comment": 7210,
+      "blank": 5987
+    },
+    "Objective-C++": {
+      "files": 68,
+      "bytes": 951402,
+      "code": 17789,
+      "comment": 3350,
+      "blank": 3883
+    },
+    "PHP/Pascal/Fortran/Pawn/BitBake": {
+      "files": 48,
+      "bytes": 4773242,
+      "code": 108526,
+      "comment": 4832,
+      "blank": 938
+    },
+    "Pawn": {
+      "files": 40,
+      "bytes": 607090,
+      "code": 12855,
+      "comment": 2032,
+      "blank": 1880
+    },
+    "Perl": {
+      "files": 105,
+      "bytes": 797788,
+      "code": 16511,
+      "comment": 3447,
+      "blank": 3272
+    },
+    "PowerShell": {
+      "files": 90,
+      "bytes": 562531,
+      "code": 8229,
+      "comment": 2019,
+      "blank": 1246
+    },
+    "Properties": {
+      "files": 1,
+      "bytes": 562,
+      "code": 2,
+      "comment": 11,
+      "blank": 1
+    },
+    "Python": {
+      "files": 5365,
+      "bytes": 83232984,
+      "code": 1690307,
+      "comment": 161115,
+      "blank": 325098
+    },
+    "SAS": {
+      "files": 1,
+      "bytes": 1847,
+      "code": 32,
+      "comment": 22,
+      "blank": 14
+    },
+    "SVG": {
+      "files": 2,
+      "bytes": 6921,
+      "code": 71,
+      "comment": 1,
+      "blank": 0
+    },
+    "Swift": {
+      "files": 96,
+      "bytes": 457771,
+      "code": 8922,
+      "comment": 1487,
+      "blank": 2394
+    },
+    "Text": {
+      "files": 10181,
+      "bytes": 242584954,
+      "code": 8295637,
+      "comment": 0,
+      "blank": 234968
+    },
+    "TypeScript": {
+      "files": 612,
+      "bytes": 7034144,
+      "code": 143661,
+      "comment": 14156,
+      "blank": 32467
+    },
+    "Unreal Project": {
+      "files": 1048,
+      "bytes": 912379,
+      "code": 42500,
+      "comment": 0,
+      "blank": 153
+    },
+    "Unreal Shader": {
+      "files": 1781,
+      "bytes": 16858805,
+      "code": 339419,
+      "comment": 44894,
+      "blank": 77625
+    },
+    "Visual Studio Solution": {
+      "files": 259,
+      "bytes": 1665283,
+      "code": 22493,
+      "comment": 267,
+      "blank": 153
+    },
+    "Windows Module Definition": {
+      "files": 159,
+      "bytes": 1169874,
+      "code": 25688,
+      "comment": 267,
+      "blank": 2041
+    },
+    "Windows Resource File": {
+      "files": 103,
+      "bytes": 217775,
+      "code": 4643,
+      "comment": 1754,
+      "blank": 1254
+    },
+    "XAML": {
+      "files": 26,
+      "bytes": 269698,
+      "code": 5331,
+      "comment": 89,
+      "blank": 133
+    },
+    "XML": {
+      "files": 2472,
+      "bytes": 63630138,
+      "code": 740279,
+      "comment": 12323,
+      "blank": 11992
+    },
+    "YAML": {
+      "files": 389,
+      "bytes": 26875221,
+      "code": 161320,
+      "comment": 3533,
+      "blank": 4999
+    },
+    "diff": {
+      "files": 5,
+      "bytes": 165074,
+      "code": 3764,
+      "comment": 75,
+      "blank": 42
+    },
+    "lex": {
+      "files": 1,
+      "bytes": 3036,
+      "code": 50,
+      "comment": 0,
+      "blank": 3
+    },
+    "make": {
+      "files": 862,
+      "bytes": 2176678,
+      "code": 32773,
+      "comment": 20279,
+      "blank": 12142
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "environment": "Apple M4 Max · 36 GiB · macOS 26.7.2",
+  "methodology": "Median of three pairs. Four Rust workers and four cloc processes. Lower times are faster.",
+  "rows": [
+    {
+      "fixture": "Unreal Engine",
+      "files": 10488,
+      "rust_ms": 938,
+      "cloc_ms": 4658
+    },
+    {
+      "fixture": "Linux",
+      "files": 39152,
+      "rust_ms": 1946,
+      "cloc_ms": 14986
+    }
+  ]
+}

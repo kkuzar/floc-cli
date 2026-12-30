@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: stable
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+          - runner: macos-15
+            platform: macos-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - name: Check release version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' rust/Cargo.toml)
+          test "$GITHUB_REF_NAME" = "v$version"
+      - run: make test
+      - name: Sign and notarize the macOS binary
+        if: runner.os == 'macOS'
+        env:
+          MACOS_SIGN_P12: ${{ secrets.MACOS_SIGN_P12 }}
+          MACOS_SIGN_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
+          MACOS_NOTARY_KEY: ${{ secrets.MACOS_NOTARY_KEY }}
+          MACOS_NOTARY_KEY_ID: ${{ secrets.MACOS_NOTARY_KEY_ID }}
+          MACOS_NOTARY_ISSUER_ID: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}
+        run: scripts/notarize-macos.sh
+      - name: Bundle the Rust binary
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          mkdir -p dist
+          archive="dist/floc-${GITHUB_REF_NAME}-${PLATFORM}.tar.gz"
+          COPYFILE_DISABLE=1 tar -czf "$archive" -C bin floc-rust
+          mkdir unpacked
+          tar -xzf "$archive" -C unpacked
+          cmp bin/floc-rust unpacked/floc-rust
+          unpacked/floc-rust scan --tree --json rust/src
+      - uses: actions/upload-artifact@v7
+        with:
+          name: floc-${{ matrix.platform }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: floc-*
+          path: dist
+          merge-multiple: true
+      - name: Publish archives and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          test -s "floc-$GITHUB_REF_NAME-linux-x86_64.tar.gz"
+          test -s "floc-$GITHUB_REF_NAME-macos-arm64.tar.gz"
+          sha256sum -- *.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Floc $GITHUB_REF_NAME" --notes-file ../release-notes.md \
+            -- *.tar.gz SHA256SUMS

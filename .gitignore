@@ -1,0 +1,8 @@
+/bin/
+/rust/target/
+/.shrews/
+__pycache__/
+*.p8
+*.p12
+*.keychain-db
+/dist/

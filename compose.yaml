@@ -1,0 +1,16 @@
+services:
+  scan:
+    build: .
+    cpus: 4
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 64
+    read_only: true
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ${REPO:-.}
+        target: /repo
+        read_only: true
+        bind:
+          create_host_path: false

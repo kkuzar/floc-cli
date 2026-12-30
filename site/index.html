@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Count code, comment, and blank lines with Floc, an open-source command-line tool with Go and Rust implementations.">
+    <meta name="theme-color" content="#111719">
+    <title>Floc — Source line counter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="benchmarks.js" defer></script>
+  </head>
+  <body>
+    <header class="shell site-header">
+      <a class="wordmark" href="./">floc<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="https://github.com/kkuzar/floc-cli">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" aria-labelledby="title">
+        <div>
+          <h1 id="title">Count lines<br>in your code.</h1>
+          <p>Count code, comments and blank lines across 400 languages and file formats. Floc uses Git-tracked files by default and checks the file count before scanning.</p>
+          <a class="download" href="https://github.com/kkuzar/floc-cli/releases">Download a release <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <figure class="terminal">
+          <figcaption>Run from your repository</figcaption>
+          <pre><code><span class="prompt" aria-hidden="true">$ </span>floc-rust scan --precheck .
+<span class="prompt" aria-hidden="true">$ </span>floc-rust scan --json .</code></pre>
+          <p>Run <code>floc-rust --show-lang</code> for the full list.</p>
+        </figure>
+      </section>
+
+      <section class="shell benchmarks" id="benchmarks" aria-labelledby="benchmark-title">
+        <div class="section-header">
+          <h2 id="benchmark-title">Rust versus cloc</h2>
+          <a href="https://github.com/kkuzar/floc-cli/blob/main/BENCHMARK.md">Method and reproduction <span aria-hidden="true">↗</span></a>
+        </div>
+        <p>In a four-language benchmark, Floc and cloc 2.08 scanned identical nonempty source files. Both tools counted the same physical lines. Some comment and code classifications differed.</p>
+        <p id="benchmark-status" role="status" hidden></p>
+        <noscript><p>See the linked benchmark report for results.</p></noscript>
+        <div class="table-wrap" id="benchmark-figures" hidden>
+          <table>
+            <caption>Floc scan time by fixture</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fixture</th>
+                <th scope="col" class="number">Files</th>
+                <th scope="col" class="number">Floc <span>(ms)</span></th>
+                <th scope="col" class="number">cloc <span>(ms)</span></th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-rows"></tbody>
+          </table>
+        </div>
+        <p id="benchmark-environment" class="benchmark-note" hidden></p>
+        <p id="benchmark-method" class="benchmark-note" hidden></p>
+        <p class="benchmark-note">The current default profile counted 224,108 files in Unreal Engine and 92,433 in Linux, including C++ and headers. See the report for the full-catalog results.</p>
+      </section>
+    </main>
+  </body>
+</html>

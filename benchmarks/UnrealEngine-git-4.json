@@ -1,0 +1,35 @@
+{
+  "revision": "3eff67728f3af055923319b71972e86b39cc77bd",
+  "paths": "65b8ee1c05da4769ec2a6004313b5b278e5feb96234055335cb1a5eca006c985",
+  "binaries": {
+    "bin/floc-go": "dab61130c190838b2b340033d987751fefd1fcf6dedc1004eda29c32ab7575d6",
+    "bin/floc-rust": "2bc014a523d24df1ef2a29f2aa5de46b852a1c76e8f664e15a277da391e7b40a"
+  },
+  "rows": "4909129ed080b0721993cb4f41c3116ce6d6bd84fff77501e6013f2313750de3",
+  "summary": {
+    "candidates": 228131,
+    "skipped": {
+      "binary": 6,
+      "encoding": 0,
+      "error": 0,
+      "language": 217554,
+      "nonregular": 0
+    },
+    "languages": {
+      "C": {
+        "files": 5206,
+        "bytes": 175931797,
+        "code": 2723159,
+        "comment": 389189,
+        "blank": 437718
+      },
+      "Python": {
+        "files": 5365,
+        "bytes": 83232984,
+        "code": 1690307,
+        "comment": 161115,
+        "blank": 325098
+      }
+    }
+  }
+}
