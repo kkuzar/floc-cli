@@ -2,7 +2,7 @@
 
 Floc now ships only the Rust implementation. The default profile recognizes 400 language and format entries. Run `bin/floc --show-lang` to see the catalog. The [coverage check](tests/languages.py) found all 388 names and 998 distinct suffixes or filenames advertised by cloc 2.08. All 400 entries were detected in synthetic fixtures. This checks recognition, not exact agreement on comment syntax.
 
-## Current Rust build
+## Full catalog measured before v0.1.1
 
 One four-worker Git scan of each working tree on the M4 Max. These are validation runs with uncontrolled filesystem caches. Use the raw reports for per-language totals.
 
@@ -13,7 +13,7 @@ One four-worker Git scan of each working tree on the M4 Max. These are validatio
 
 Neither scan reported read errors. Unreal Engine included 108,195 C/C++ headers and 53,676 C++ files. Linux included 7,300 device tree files. The lexer emitted 153 diagnostic lines on Unreal Engine and 147 on Linux. Complex literals and comments can affect classifications. The `core-v1` per-file hashes still matched the original measurements on both repositories.
 
-The stripped macOS arm64 executable is 617,664 bytes. The single-binary archive is 272,638 bytes. The executable SHA-256 is `732324759d25847a830ac92b886423d1982465db30945b9586b0851f719564f3`.
+The stripped macOS arm64 executable used for these measurements is 617,664 bytes. The single-binary archive is 272,638 bytes. The executable SHA-256 is `732324759d25847a830ac92b886423d1982465db30945b9586b0851f719564f3`.
 
 **All remaining results below are historical.** The [Rust versus cloc comparison](#rust-versus-cloc-208) uses the original four-language `core-v1` inputs. Those timings do not measure the new default.
 

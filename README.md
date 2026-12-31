@@ -70,7 +70,9 @@ REPO=/absolute/path/to/repo docker compose run --rm scan floc .
 Build on macOS or Linux with stable Rust, Git and Make. Tests also use Python 3.
 
 ```sh
-make test
+git clone https://github.com/kkuzar/floc-cli.git
+cd floc-cli
+make all
 bin/floc --precheck .
 bin/floc .
 bin/floc --workers 2 --json --by-file --verify .
