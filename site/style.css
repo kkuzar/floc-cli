@@ -465,3 +465,46 @@ tbody th { font-weight: 650; }
   th, td { font-size: .83rem; }
   .footer-layout { flex-wrap: wrap; }
 }
+
+#playback {
+  position: absolute;
+  right: .6rem;
+  padding: .3rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.output { display: block; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes type {
+  from { width: 0; }
+}
+
+@keyframes print {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise .6s ease-out backwards; }
+  .hero-lead { animation-delay: .1s; }
+  .hero-actions { animation-delay: .2s; }
+  .stage { animation-delay: .3s; }
+  .typing {
+    box-sizing: content-box;
+    display: inline-block;
+    vertical-align: top;
+    overflow: hidden;
+    width: calc(var(--chars) * 1ch);
+    border-right: .55ch solid var(--accent);
+    animation: type .95s steps(var(--chars)) .5s backwards;
+  }
+  .output { animation: print .7s steps(var(--lines)) 1.65s backwards; }
+  .stage[data-paused] :is(.typing, .output) { animation-play-state: paused; }
+}

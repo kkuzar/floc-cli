@@ -48,32 +48,30 @@
               <div class="terminal-header">
                 <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span>~/projects/example</span>
+                <button type="button" id="playback" hidden>Pause</button>
               </div>
               <div class="terminal-content" id="summary" aria-labelledby="example-summary">
-                <pre tabindex="0"><code><span class="prompt" aria-hidden="true">$ </span>floc .
-<span class="terminal-muted">Candidates      </span>33
+                <pre tabindex="0"><code><span class="prompt" aria-hidden="true">$ </span><span class="typing" style="--chars:6">floc .</span><span class="output" style="--lines:8"><span class="terminal-muted">Candidates      </span>33
 
 <span class="terminal-heading">Language   Files   Bytes   Code   Comment   Blank</span>
 Markdown       4   18224    316         0      78
 Rust          24  103586   2573       230     387
 TOML           2    1830     58         5      11
 
-<span class="terminal-muted">Skipped language</span>  3</code></pre>
+<span class="terminal-muted">Skipped language</span>  3</span></code></pre>
               </div>
               <div class="terminal-content" id="precheck" aria-labelledby="example-precheck" hidden>
-                <pre tabindex="0"><code><span class="prompt" aria-hidden="true">$ </span>floc --precheck .
-33 candidates</code></pre>
+                <pre tabindex="0"><code><span class="prompt" aria-hidden="true">$ </span><span class="typing" style="--chars:17">floc --precheck .</span><span class="output" style="--lines:1">33 candidates</span></code></pre>
               </div>
               <div class="terminal-content" id="json" aria-labelledby="example-json" hidden>
-                <pre tabindex="0"><code><span class="prompt" aria-hidden="true">$ </span>floc --json .
-{
+                <pre tabindex="0"><code><span class="prompt" aria-hidden="true">$ </span><span class="typing" style="--chars:13">floc --json .</span><span class="output" style="--lines:8">{
   <span class="terminal-heading">"candidates"</span>: 33,
   <span class="terminal-heading">"skipped"</span>: { "language": 3, … },
   <span class="terminal-heading">"languages"</span>: {
     "Rust": { "files": 24, "bytes": 103586, … },
     …
   }
-}</code></pre>
+}</span></code></pre>
               </div>
             </div>
             <p class="demo-caption">Example output, shortened for display.</p>
