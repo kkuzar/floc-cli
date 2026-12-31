@@ -1,18 +1,54 @@
-# floc-cli
+# Floc
 
-Files and lines of code, counted from the current working tree. Floc uses the Git index to select paths by default. Local edits count. Untracked files, including untracked `node_modules`, stay out. A tracked dependency still counts.
+[![CI](https://github.com/kkuzar/floc-cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kkuzar/floc-cli/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/kkuzar/floc-cli)](https://github.com/kkuzar/floc-cli/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/kkuzar/floc-cli/total)](https://github.com/kkuzar/floc-cli/releases)
+[![Pages](https://github.com/kkuzar/floc-cli/actions/workflows/pages.yml/badge.svg?branch=main)](https://kkuzar.github.io/floc-cli/)
 
-[Benchmark report](BENCHMARK.md) · [Architecture](Go-Rust-Code-Counter.md) · [GitHub Pages](https://kkuzar.github.io/floc-cli/) · [Releases](https://github.com/kkuzar/floc-cli/releases)
+Count code, comments and blank lines in your Git working tree.
+
+```sh
+floc .
+```
+
+Floc reads the files Git tracks, including your local edits. Untracked files stay out. Tracked dependencies count.
+
+[Website](https://kkuzar.github.io/floc-cli/) · [Benchmarks](BENCHMARK.md) · [Architecture](Go-Rust-Code-Counter.md) · [Releases](https://github.com/kkuzar/floc-cli/releases) · [Report an issue](https://github.com/kkuzar/floc-cli/issues)
+
+## Install
+
+Use Homebrew on Apple silicon Macs or x86-64 Linux.
+
+```sh
+brew tap kkuzar/floc https://github.com/kkuzar/floc-cli
+brew install --cask kkuzar/floc/floc
+floc --version
+```
+
+Prefer a binary? Download your platform archive and `SHA256SUMS` from the [latest release](https://github.com/kkuzar/floc-cli/releases/latest). Follow the verification steps there, then put `floc` in a directory on your `PATH`. You can also [build from source](#native-builds).
+
+## Quick start
+
+Run these commands in your project. If you used v0.1.0, replace `floc-rust scan .` with `floc .`.
+
+```sh
+floc .                           # Count tracked files
+floc --precheck .                # Check the file count first
+floc --json --by-file .          # Get totals and per-file rows for CI
+floc --tree ./src                # Include untracked files under src
+floc --show-lang                 # List supported languages and formats
+floc --help                      # Show all options
+```
+
+Jump to [options](#options), [counting rules](#counting-rules) or [resource limits](#resource-limits).
 
 ## Language coverage
 
 Floc is written in Rust. The default `all` profile embeds **400 language and format entries**, including all 388 entries and 998 distinct suffixes or filenames listed by `cloc --show-lang` in cloc 2.08. This includes C++, headers, Go source, JavaScript, TypeScript, SQL and HTML. Additional rules cover Unreal shaders, Unreal project descriptors, ISPC and Linux device trees. Scanning needs neither Perl nor cloc.
 
 ```sh
-bin/floc-rust --show-lang
-bin/floc-rust scan --precheck .
-bin/floc-rust scan --json .
-bin/floc-rust scan --language MATLAB --manifest matlab.nul .
+git ls-files -z -- '*.m' > matlab.nul
+floc --language MATLAB --manifest matlab.nul .
 ```
 
 The [catalog](rust/src/languages.tsv) uses three tab-separated fields. The first is the report name. The second lists suffixes, exact names prefixed with `!` and shebang interpreters prefixed with `@`. The third lists line markers and block pairs separated by `~`. A dash means plain text. The inventory and delimiter conventions were checked against cloc 2.08 using `--show-lang` and `--write-lang-def`.
@@ -25,8 +61,8 @@ Start Docker and run these commands from the Floc checkout. Set REPO to a Git wo
 
 ```sh
 docker compose build scan
-REPO=/absolute/path/to/repo docker compose run --rm scan floc-rust scan --precheck .
-REPO=/absolute/path/to/repo docker compose run --rm scan floc-rust scan .
+REPO=/absolute/path/to/repo docker compose run --rm scan floc --precheck .
+REPO=/absolute/path/to/repo docker compose run --rm scan floc .
 ```
 
 ## Native builds
@@ -35,12 +71,14 @@ Build on macOS or Linux with stable Rust, Git and Make. Tests also use Python 3.
 
 ```sh
 make test
-bin/floc-rust scan --precheck .
-bin/floc-rust scan .
-bin/floc-rust scan --workers 2 --json --by-file --verify .
+bin/floc --precheck .
+bin/floc .
+bin/floc --workers 2 --json --by-file --verify .
 ```
 
-Put scan flags before the directory. The directory defaults to `.`. A scan outside Git fails unless you explicitly select another source.
+## Options
+
+Put flags before the directory. The directory defaults to `.`. A scan outside Git fails unless you explicitly select another source.
 
 | Option | Effect |
 |---|---|
@@ -76,6 +114,6 @@ For a directory of sibling repositories, `python3 benchmarks/workspace.py /path/
 
 ## Development and delivery
 
-`make all` builds `bin/floc-rust`. `make test` runs Rust tests and CLI fixtures. With cloc 2.08 installed, `python3 tests/languages.py --cloc` compares every catalog entry and scans a file for each listed suffix. See the [benchmark procedure](BENCHMARK.md) for reproduction commands and raw results.
+`make all` builds `bin/floc`. `make test` runs Rust tests and CLI fixtures. With cloc 2.08 installed, `python3 tests/languages.py --cloc` compares every catalog entry and scans a file for each listed suffix. See the [benchmark procedure](BENCHMARK.md) for reproduction commands and raw results.
 
 Pull requests and pushes to `main` run CI on Linux x86-64 and macOS arm64. The release workflow packages the Rust binary on a `v*` tag with SHA-256 checksums. The macOS build uses Developer ID signing with `fi.kuzar.cli.floc`. Publication requires Apple notarization and successful smoke tests of both archives. The Pages workflow deploys `site/` from `main` when site files change. Use GitHub Actions as the repository's Pages source.

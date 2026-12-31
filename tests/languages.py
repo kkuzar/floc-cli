@@ -5,7 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-exe = Path(__file__).resolve().parents[1] / 'bin/floc-rust'
+exe = Path(__file__).resolve().parents[1] / 'bin/floc'
 listing = subprocess.check_output([exe, '--show-lang'], text=True).splitlines()
 rules = {name: set(keys.split()) for name, keys in (line.split('\t') for line in listing)}
 assert len(rules) == len(listing) >= 400
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
         'numeric.m': '#!/usr/bin/octave', 'example.pp': 'class example {}',
     }.items():
         (Path(tmp) / name).write_text(first + '\n')
-    check = json.loads(subprocess.check_output([exe, 'scan', '--tree', '--json', tmp]))
+    check = json.loads(subprocess.check_output([exe, '--tree', '--json', tmp]))
     assert not any(check['skipped'].values()), check['skipped']
     assert rules.keys() == check['languages'].keys(), rules.keys() - check['languages'].keys()
 
@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name, (_, data) in samples.items():
         (root/name).write_text(data + '\r\n\n')
     def scan(*flags):
-        return json.loads(subprocess.check_output([exe, 'scan', '--tree', '--json', '--by-file', *flags, root]))
+        return json.loads(subprocess.check_output([exe, '--tree', '--json', '--by-file', *flags, root]))
     report = scan()
     assert len(report['files']) == len(samples)
     for row in report['files']:

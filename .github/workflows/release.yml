@@ -60,11 +60,12 @@ jobs:
         run: |
           mkdir -p dist
           archive="dist/floc-${RELEASE_TAG}-${PLATFORM}.tar.gz"
-          COPYFILE_DISABLE=1 tar -czf "$archive" -C bin floc-rust
+          COPYFILE_DISABLE=1 tar -czf "$archive" -C bin floc
           mkdir unpacked
           tar -xzf "$archive" -C unpacked
-          cmp bin/floc-rust unpacked/floc-rust
-          unpacked/floc-rust scan --tree --json rust/src
+          cmp bin/floc unpacked/floc
+          test "$(unpacked/floc --version)" = "floc ${RELEASE_TAG#v}"
+          unpacked/floc --tree --json rust/src
       - uses: actions/upload-artifact@v7
         with:
           name: floc-${{ matrix.platform }}

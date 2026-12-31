@@ -3,6 +3,7 @@ use serde::Serialize;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Language {
     Go,
+    JavaScript,
     Rust,
     Python,
     C,
@@ -11,11 +12,19 @@ pub enum Language {
 
 impl Language {
     #[cfg(test)]
-    pub const ALL: [Self; 5] = [Self::Go, Self::Rust, Self::Python, Self::C, Self::Cpp];
+    pub const ALL: [Self; 6] = [
+        Self::Go,
+        Self::JavaScript,
+        Self::Rust,
+        Self::Python,
+        Self::C,
+        Self::Cpp,
+    ];
 
     pub fn name(self) -> &'static str {
         match self {
             Self::Go => "Go",
+            Self::JavaScript => "JavaScript",
             Self::Rust => "Rust",
             Self::Python => "Python",
             Self::C => "C",
@@ -149,8 +158,12 @@ impl<F: FnMut(u64, &'static str)> Scanner<F> {
             State::Backtick => State::Backtick,
             State::CppRaw { len, .. } => State::CppRaw { len, matched: 0 },
             State::Quoted { quote, escaped }
-                if (self.language == Language::Rust && quote == b'"')
-                    || (matches!(self.language, Language::Python | Language::Cpp) && escaped) =>
+                if quote == b'`'
+                    || (self.language == Language::Rust && quote == b'"')
+                    || (matches!(
+                        self.language,
+                        Language::Python | Language::Cpp | Language::JavaScript
+                    ) && escaped) =>
             {
                 State::Quoted {
                     quote,
@@ -186,9 +199,7 @@ impl<F: FnMut(u64, &'static str)> Scanner<F> {
             self.state = match self.state {
                 State::Code => match (self.language, byte) {
                     (Language::Python, b'#') => State::LineComment,
-                    (Language::Go | Language::Rust | Language::C | Language::Cpp, b'/') => {
-                        State::Slash
-                    }
+                    (lang, b'/') if lang != Language::Python => State::Slash,
                     (Language::Python, b'"' | b'\'') => {
                         self.begin_literal();
                         State::PythonOpen {
@@ -218,7 +229,7 @@ impl<F: FnMut(u64, &'static str)> Scanner<F> {
                         self.begin_literal();
                         State::RustPrefix
                     }
-                    (_, b'"' | b'\'') => {
+                    (Language::JavaScript, b'`') | (_, b'"' | b'\'') => {
                         self.begin_literal();
                         State::Quoted {
                             quote: byte,
@@ -482,6 +493,14 @@ mod tests {
             &[],
         );
         assert_splits(Language::Cpp, b"\"hello\\\r\n// world\"", [2, 0, 0], &[]);
+        assert_splits(
+            Language::JavaScript,
+            b"const t = `a\\`b`;\n// ok",
+            [1, 1, 0],
+            &[],
+        );
+        assert_splits(Language::JavaScript, b"`a\n// b`\n// ok", [2, 1, 0], &[]);
+        assert_splits(Language::Go, b"`a\\`\n// ok", [1, 1, 0], &[]);
         assert_splits(Language::Go, b"", [0, 0, 0], &[]);
         assert_splits(Language::Go, b"\t\r\n// end", [0, 1, 1], &[]);
         assert_splits(Language::Go, b"/\r\n/", [2, 0, 0], &[]);

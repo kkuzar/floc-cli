@@ -3,7 +3,7 @@
 all:
 	mkdir -p bin
 	cd rust && cargo build --locked --release -j 2
-	cp rust/target/release/floc-rust bin/
+	cp rust/target/release/floc bin/
 
 test: all
 	cd rust && cargo test --locked -j 2
