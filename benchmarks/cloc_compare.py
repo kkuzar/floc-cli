@@ -10,7 +10,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-rust = Path('bin/floc-rust').resolve()
+rust = Path('bin/floc').resolve()
 fields = ('code', 'comment', 'blank')
 
 
@@ -45,7 +45,7 @@ def compare(root, tmp):
     mode = 'cloc-aligned' if args.aligned else 'cloc'
     target = Path('benchmarks') / f'{name}-{mode}.json'
     ref = json.loads(Path(f'benchmarks/{name}-git-4.json').read_text())
-    base = [rust, 'scan', '--profile', 'core-v1', '--workers', '4', '--json']
+    base = [rust, '--profile', 'core-v1', '--workers', '4', '--json']
     subprocess.run([*base, '--precheck'], cwd=root, check=True)
     paths = subprocess.check_output(['git', 'ls-files', '-z', '--cached', '--deduplicate', '--', '.'], cwd=root)
     if hashlib.sha256(paths).hexdigest() != ref['paths']:

@@ -22,7 +22,7 @@ use std::time::Duration;
 const BUFFER_SIZE: usize = 64 << 10;
 const SNIFF_SIZE: usize = 8 << 10;
 const POLL: Duration = Duration::from_millis(50);
-const USAGE: &str = "Usage: floc-rust --show-lang\n       floc-rust scan [--profile all|core-v1] [--language NAME] [--workers W] [--json] [--by-file]\n       [--manifest PATH | --tree] [--precheck] [--max-files N] [--verify] [ROOT]";
+const USAGE: &str = "Usage: floc --show-lang\n       floc --version\n       floc [--profile all|core-v1] [--language NAME] [--workers W] [--json] [--by-file]\n       [--manifest PATH | --tree] [--precheck] [--max-files N] [--verify] [ROOT]";
 
 static CANCELLED: AtomicBool = AtomicBool::new(false);
 
@@ -66,17 +66,6 @@ struct Options {
 impl Options {
     fn parse() -> Result<Option<Self>, String> {
         let mut args = std::env::args_os().skip(1);
-        let command = args.next();
-        if matches!(
-            command.as_deref().and_then(|s| s.to_str()),
-            Some("-h" | "--help")
-        ) {
-            return Ok(None);
-        }
-        if command.as_deref().and_then(|s| s.to_str()) != Some("scan") {
-            return Err("expected the scan command".into());
-        }
-
         let mut options = Self {
             core: false,
             forced: None,
@@ -108,7 +97,7 @@ impl Options {
                     .ok_or_else(|| format!("{flag} requires a value"))
             };
             match flag {
-                "-h" | "--help" => return Ok(None),
+                "-h" | "--help" if inline.is_none() => return Ok(None),
                 "--profile" => {
                     options.core = match value()?.to_str() {
                         Some("core-v1") => true,
@@ -142,7 +131,7 @@ impl Options {
                 "--by-file" if inline.is_none() => options.by_file = true,
                 "--precheck" if inline.is_none() => options.precheck = true,
                 "--verify" if inline.is_none() => options.verify = true,
-                "--" => {
+                "--" if inline.is_none() => {
                     if let Some(root) = args.next() {
                         options.root = root.into();
                     }
@@ -671,6 +660,10 @@ fn run(options: Options) -> io::Result<bool> {
 }
 
 fn main() -> ExitCode {
+    if std::env::args_os().skip(1).eq(["--version"]) {
+        println!("floc {}", env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
     if std::env::args_os().skip(1).eq(["--show-lang"]) {
         let mut out = io::stdout().lock();
         for row in catalog::TABLE.lines() {
@@ -693,7 +686,7 @@ fn main() -> ExitCode {
         Ok(Some(options)) => match run(options) {
             Ok(incomplete) => ExitCode::from(u8::from(incomplete)),
             Err(error) => {
-                eprintln!("floc-rust: {error}");
+                eprintln!("floc: {error}");
                 ExitCode::FAILURE
             }
         },
@@ -702,7 +695,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(error) => {
-            eprintln!("floc-rust: {error}\n{USAGE}");
+            eprintln!("floc: {error}\n{USAGE}");
             ExitCode::from(2)
         }
     }

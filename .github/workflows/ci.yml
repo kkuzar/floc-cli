@@ -39,5 +39,5 @@ jobs:
             test "$(cat /sys/fs/cgroup/memory.max)" = 536870912
             read quota period < /sys/fs/cgroup/cpu.max
             test "$quota" = "$((4 * period))"
-            floc-rust scan --json .
+            floc --json .
           '

@@ -1,8 +1,8 @@
 # Floc benchmarks
 
-Floc now ships only the Rust implementation. The default profile recognizes 400 language and format entries. Run `bin/floc-rust --show-lang` to see the catalog. The [coverage check](tests/languages.py) found all 388 names and 998 distinct suffixes or filenames advertised by cloc 2.08. All 400 entries were detected in synthetic fixtures. This checks recognition, not exact agreement on comment syntax.
+Floc now ships only the Rust implementation. The default profile recognizes 400 language and format entries. Run `bin/floc --show-lang` to see the catalog. The [coverage check](tests/languages.py) found all 388 names and 998 distinct suffixes or filenames advertised by cloc 2.08. All 400 entries were detected in synthetic fixtures. This checks recognition, not exact agreement on comment syntax.
 
-## Current Rust build
+## Full catalog measured before v0.1.1
 
 One four-worker Git scan of each working tree on the M4 Max. These are validation runs with uncontrolled filesystem caches. Use the raw reports for per-language totals.
 
@@ -13,7 +13,7 @@ One four-worker Git scan of each working tree on the M4 Max. These are validatio
 
 Neither scan reported read errors. Unreal Engine included 108,195 C/C++ headers and 53,676 C++ files. Linux included 7,300 device tree files. The lexer emitted 153 diagnostic lines on Unreal Engine and 147 on Linux. Complex literals and comments can affect classifications. The `core-v1` per-file hashes still matched the original measurements on both repositories.
 
-The stripped macOS arm64 executable is 617,664 bytes. The single-binary archive is 272,638 bytes. The executable SHA-256 is `732324759d25847a830ac92b886423d1982465db30945b9586b0851f719564f3`.
+The stripped macOS arm64 executable used for these measurements is 617,664 bytes. The single-binary archive is 272,638 bytes. The executable SHA-256 is `732324759d25847a830ac92b886423d1982465db30945b9586b0851f719564f3`.
 
 **All remaining results below are historical.** The [Rust versus cloc comparison](#rust-versus-cloc-208) uses the original four-language `core-v1` inputs. Those timings do not measure the new default.
 
@@ -109,7 +109,7 @@ python3 benchmarks/cloc_compare.py /path/to/UnrealEngine /path/to/linux
 python3 benchmarks/cloc_compare.py --aligned /path/to/UnrealEngine /path/to/linux
 ```
 
-- Git runs use `floc-rust scan --profile core-v1 --workers 4 --json` and `cloc --vcs=git --json .` inside each repository.
+- Git runs use `floc --profile core-v1 --workers 4 --json` and `cloc --vcs=git --json .` inside each repository.
 - The script writes the same ordered paths with NUL separators for Rust and newline separators for cloc. List generation and output validation are outside the timer. Both tools use `--by-file --json`. cloc uses `--skip-uniqueness` so identical files at separate paths count independently.
 - In the first list pass, cloc omitted 83 empty files on Unreal Engine and 8 on Linux. With cloc's standard docstring rules, Unreal Engine took 13.434 s with one process and 5.655 s with four, versus 0.960 s for Rust. Linux took 37.666 s and 14.921 s respectively, versus 1.906 s for Rust. Each is a single observation.
 - The three-pair comparison excludes empty files on both sides and adds `--docstring-as-code` to cloc. The script rejects any missing path, extra path or difference in physical line totals per file.

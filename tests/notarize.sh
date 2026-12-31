@@ -18,6 +18,7 @@ case "${0##*/}" in
     fi ;;
   codesign)
     [[ "$*" == *fi.kuzar.cli.floc* ]]
+    [[ "${!#}" == bin/floc ]]
     if [[ $1 == --keychain ]]; then
       test "$2" = "$(cat "$RUNNER_TEMP/commands/chain")"
       [[ "$*" == *"--options runtime --timestamp"* ]]

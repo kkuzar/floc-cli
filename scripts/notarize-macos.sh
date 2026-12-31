@@ -4,7 +4,7 @@ umask 077
 : "${MACOS_SIGN_P12:?}" "${MACOS_SIGN_PASSWORD:?}" "${MACOS_NOTARY_KEY:?}"
 : "${MACOS_NOTARY_KEY_ID:?}" "${MACOS_NOTARY_ISSUER_ID:?}" "${RUNNER_TEMP:?}"
 
-binary=bin/floc-rust
+binary=bin/floc
 bundle_id=fi.kuzar.cli.floc
 tmp=$(mktemp -d "$RUNNER_TEMP/floc.XXXXXXXX")
 chain="$tmp/signing.keychain-db"

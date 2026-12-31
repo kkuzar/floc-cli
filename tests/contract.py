@@ -1,11 +1,12 @@
 """end-to-end checks against hand-labelled physical lines."""
 import json
 import random
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
-exe = Path(__file__).resolve().parents[1] / 'bin/floc-rust'
+exe = Path(__file__).resolve().parents[1] / 'bin/floc'
 cases = {
     'empty.go': (b'', ''),
     'c.c': (b'/*\n\n*/\n', 'MBM'),
@@ -30,7 +31,7 @@ def check(root):
         subprocess.run(['git', *args], cwd=root, check=True)
 
     def invoke(*args, status=0):
-        p = subprocess.run([exe, 'scan', '--profile', 'core-v1', '--json', *args], cwd=root,
+        p = subprocess.run([exe, '--profile', 'core-v1', '--json', *args], cwd=root,
                            capture_output=True, timeout=30)
         assert p.returncode == status, (exe, args, p.returncode, p.stderr[:500])
         if not status:
@@ -48,6 +49,19 @@ def check(root):
     paths = [*cases, *skip, 'link.go']
     reference = None
     assert invoke('--precheck') == {'candidates': len(paths)}
+    assert invoke('--precheck', '.') == {'candidates': len(paths)}
+    assert invoke('--precheck', '--', '.') == {'candidates': len(paths)}
+    report = subprocess.check_output([exe, '.'], cwd=root, text=True, timeout=30)
+    assert report.startswith(f'Candidates\t{len(paths)}\n'), report
+    assert subprocess.check_output([exe], cwd=root, text=True, timeout=30) == report
+    help_text = subprocess.check_output([exe, '--help'], text=True)
+    assert 'Usage: floc --show-lang' in help_text
+    assert 'floc [--profile' in help_text
+    version = subprocess.check_output([exe, '--version'], text=True).strip()
+    assert re.fullmatch(r'floc \d+\.\d+\.\d+', version), version
+    invoke('.', 'scan', status=2)
+    invoke('--=other', status=2)
+    invoke('--help=bad', status=2)
     invoke('--workers', '9', status=2)
     assert not invoke('--max-files', '2', status=1).stdout
     invoke('--max-files', '500001', status=2)
@@ -79,6 +93,10 @@ def check(root):
     (root / 'empty.go').write_bytes(b'// edited')
     assert invoke()['languages']['Go']['comment'] == reference['languages']['Go']['comment'] + 1
     (root / 'empty.go').write_bytes(b'')
+    scan_root = root / 'scan'
+    scan_root.mkdir()
+    (scan_root / 'main.go').write_text('package main\n')
+    assert invoke('--tree', '--precheck', 'scan') == {'candidates': 1}
 
 
 with tempfile.TemporaryDirectory() as tmp:

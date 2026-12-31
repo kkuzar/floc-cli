@@ -14,21 +14,27 @@ function showNote(selector, note) {
   }
 }
 
-function appendBenchmark(table, row) {
+function appendBenchmark(table, row, longestTime) {
   const tableRow = document.createElement("tr");
   const fixture = document.createElement("th");
   fixture.scope = "row";
   fixture.textContent = row.fixture;
   tableRow.append(fixture);
 
-  for (const value of [
-    fileNumber.format(row.files),
-    milliseconds.format(row.rust_ms),
-    milliseconds.format(row.cloc_ms),
-  ]) {
+  const files = tableRow.insertCell();
+  files.className = "number";
+  files.textContent = fileNumber.format(row.files);
+
+  for (const [tool, value] of [["floc", row.rust_ms], ["cloc", row.cloc_ms]]) {
     const cell = tableRow.insertCell();
-    cell.className = "number";
-    cell.textContent = value;
+    cell.className = "number timing";
+    cell.textContent = milliseconds.format(value);
+
+    const bar = document.createElement("span");
+    bar.className = `time-bar ${tool}`;
+    bar.setAttribute("aria-hidden", "true");
+    bar.style.setProperty("--elapsed-share", `${100 * (value / longestTime)}%`);
+    cell.append(bar);
   }
 
   table.append(tableRow);
@@ -61,9 +67,10 @@ async function loadBenchmarks() {
       return;
     }
 
+    const longestTime = rows.reduce((longest, row) => Math.max(longest, row.rust_ms, row.cloc_ms), 1);
     const content = document.createDocumentFragment();
     for (const row of rows) {
-      appendBenchmark(content, row);
+      appendBenchmark(content, row, longestTime);
     }
     tableBody.append(content);
     showNote("#benchmark-environment", environment);

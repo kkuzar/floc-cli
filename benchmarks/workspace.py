@@ -12,7 +12,7 @@ args = parser.parse_args()
 
 
 def scan(repo, *flags):
-    return json.loads(subprocess.check_output(['bin/floc-rust', 'scan', '--json', *flags, repo]))
+    return json.loads(subprocess.check_output(['bin/floc', '--json', *flags, repo]))
 
 
 repos = []

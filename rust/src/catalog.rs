@@ -36,7 +36,8 @@ static CATALOG: LazyLock<Catalog> = LazyLock::new(|| {
         }
         let syntax = columns.next().unwrap();
         let native = match name {
-            "Go" | "JavaScript" | "TypeScript" | "JSX" => Some(Language::Go),
+            "Go" => Some(Language::Go),
+            "JavaScript" | "TypeScript" | "JSX" => Some(Language::JavaScript),
             "Rust" => Some(Language::Rust),
             "C++" | "C/C++ Header" | "Objective-C++" | "CUDA" | "ISPC" => Some(Language::Cpp),
             "Python" => Some(Language::Python),
@@ -218,8 +219,15 @@ impl Generic {
             }
             let blank = b.is_ascii_whitespace() || b == 11;
             self.nonblank |= !blank;
+            let matches_marker = |marker: &[u8]| {
+                tail.starts_with(marker)
+                    && (rule.name != "Ruby"
+                        || marker[0] != b'='
+                        || (first_column
+                            && tail.get(marker.len()).is_none_or(u8::is_ascii_whitespace)))
+            };
             if let Some(close) = self.block {
-                if tail.starts_with(close) {
+                if matches_marker(close) {
                     self.block = None;
                     i += close.len() - 1;
                 }
@@ -252,7 +260,7 @@ impl Generic {
                     return tail.get(..3).is_some_and(|s| s.eq_ignore_ascii_case(open))
                         && tail.get(3).is_none_or(u8::is_ascii_whitespace);
                 }
-                tail.starts_with(open)
+                matches_marker(open)
             }) {
                 if end.is_empty() {
                     self.comment = true;
@@ -304,6 +312,15 @@ mod tests {
                 assert!(start.len() <= 32 && end.len() <= 32 && !start.is_empty());
             }
         }
+    }
+
+    #[test]
+    fn ruby_block_markers_require_a_whole_word_in_column_one() {
+        let input = b"x=begin\n  1\nend\n=beginning\n=begin doc\n =end\n=endless\n=end\nputs 1";
+        let mut scanner = Generic::default();
+        scanner.feed(named("Ruby").unwrap(), input, true);
+        let lines = scanner.finish();
+        assert_eq!((lines.code, lines.comment), (5, 4));
     }
 
     #[test]

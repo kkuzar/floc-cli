@@ -1,6 +1,6 @@
 [package]
-name = "floc-rust"
-version = "0.1.0"
+name = "floc"
+version = "0.1.1"
 edition = "2021"
 
 [dependencies]

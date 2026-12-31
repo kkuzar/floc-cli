@@ -18,7 +18,7 @@ parser.add_argument('--probe', action='store_true', help='single runs for scalin
 parser.add_argument('--workers', type=int, default=4)
 parser.add_argument('--out', type=Path, default=Path('benchmarks'))
 args = parser.parse_args()
-exe = Path('bin/floc-rust')
+exe = Path('bin/floc')
 if args.runs < 1 or args.warmups < 0:
     parser.error('expected positive runs and nonnegative warmups')
 args.out.mkdir(parents=True, exist_ok=True)
@@ -53,7 +53,7 @@ def run(root, tmp):
         return subprocess.check_output(['git', '-C', root, *args])
 
     def command(w, *flags):
-        return [exe, 'scan', '--json', '--workers', str(w), *source, *flags, root]
+        return [exe, '--json', '--workers', str(w), *source, *flags, root]
 
     source = []
     print(root.name, measure(command(1, '--precheck'))[0], flush=True)
